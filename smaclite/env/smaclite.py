@@ -541,8 +541,8 @@ class SMACliteEnv(gym.Env):
         dpos = direction.dx_dy
         npos = unit.pos + dpos * check_value
         return (
-            0 <= npos[1] < self.map_info.width
-            and 0 <= npos[0] < self.map_info.height
+            0 <= npos[0] < self.map_info.width
+            and 0 <= npos[1] < self.map_info.height
             and self.map_info.terrain[int(npos[1])][int(npos[0])] == TerrainType.NORMAL
         )
 
