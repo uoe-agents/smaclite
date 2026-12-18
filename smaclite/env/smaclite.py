@@ -89,12 +89,9 @@ class SMACliteEnv(gym.Env):
             for group in map_info.groups
             if group.faction == Faction.ALLY
         )
-        # NOTE this has an assumption that healers can heal anything but
-        # themselves, which is not exactly true in SC2
+        # Healers target allies by their index, so they need an action per ally
         num_target_actions = (
-            max(self.n_agents - num_healers, self.n_enemies)
-            if num_healers
-            else self.n_enemies
+            max(self.n_agents, self.n_enemies) if num_healers else self.n_enemies
         )
 
         self.n_actions = 6 + num_target_actions
@@ -152,7 +149,7 @@ class SMACliteEnv(gym.Env):
                 extra_actions = (
                     self.n_enemies
                     if unit_type.combat_type == CombatType.DAMAGE
-                    else self.n_agents - 1
+                    else self.n_agents
                 )
                 total_actions = base_actions + extra_actions
                 action_spaces.extend(
