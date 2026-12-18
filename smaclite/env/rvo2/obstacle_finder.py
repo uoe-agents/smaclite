@@ -18,7 +18,6 @@ class ObstacleFinder(object):
         radius = unit.radius + TAU * unit.max_velocity
         rtree_coords = (unit.pos[0] - radius, unit.pos[1] - radius,
                         unit.pos[0] + radius, unit.pos[1] + radius)
-        rtree_coords = (-100, -100, 100, 100)
 
         return [self.index_mapping[i] for i in
                 self.index.intersection(rtree_coords)
