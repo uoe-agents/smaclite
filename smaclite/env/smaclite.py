@@ -175,6 +175,7 @@ class SMACliteEnv(gym.Env):
         self.agents = {}
         self.enemies = {}
         self.all_units = {}
+        self.last_actions = np.zeros(self.n_actions * self.n_agents)
         for group in self.map_info.groups:
             self.__place_group(group)
         assert len(self.agents) == self.n_agents and len(self.enemies) == self.n_enemies
