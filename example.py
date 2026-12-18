@@ -27,8 +27,10 @@ def main():
         while not done and timestep_no < 200:
             actions = []
             avail_actions = env.unwrapped.get_avail_actions()
-            for i in range(env.unwrapped.n_agents):
-                avail_indices = [a for a, valid in enumerate(avail_actions[i]) if valid]
+            for agent_id in range(env.unwrapped.n_agents):
+                avail_indices = [
+                    a for a, valid in enumerate(avail_actions[agent_id]) if valid
+                ]
                 actions.append(int(np.random.choice(avail_indices)))
                 # time.sleep(1/2)
             timer = time.time()
