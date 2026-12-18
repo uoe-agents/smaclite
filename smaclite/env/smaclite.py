@@ -1,3 +1,4 @@
+import operator
 from typing import Dict, List, Tuple
 
 import gymnasium as gym
@@ -193,7 +194,8 @@ class SMACliteEnv(gym.Env):
 
     def step(self, actions):
         assert len(actions) == self.n_agents
-        assert all(type(action) == int for action in actions)
+        # accept numpy integers too, e.g. from action_space.sample()
+        actions = [operator.index(action) for action in actions]
         self.last_actions = np.eye(self.n_actions)[np.array(actions)].flatten()
         avail_actions = self.get_avail_actions()
         for i, action in enumerate(actions):
